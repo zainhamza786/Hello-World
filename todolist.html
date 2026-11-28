@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Todo List - JS Task 04</title>
+<style>
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif;}
+  body{
+    min-height:100vh;
+    background-image: url('images/Background image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display:flex; justify-content:center; align-items:center;
+    padding:20px;
+  }
+  .card{
+    background: rgba(255,255,255,0.95);
+    width:100%; max-width:520px;
+    padding:30px; border-radius:20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  h2{ text-align:center; font-size:28px; margin-bottom:5px; color:#1a202c;}
+  p.sub{ text-align:center; color:#718096; font-size:13px; margin-bottom:20px;}
+  .input-row{ display:flex; gap:10px; margin-bottom:15px;}
+  input{ flex:1; padding:13px 15px; border:1.5px solid #e2e8f0; border-radius:12px; outline:none; font-size:15px;}
+  input:focus{ border-color:#3182ce;}
+  .btn-add{ background:#2b6cb0; color:white; border:none; padding:13px 22px; border-radius:12px; cursor:pointer; font-weight:600;}
+  .btn-add:hover{ background:#2c5282;}
+  ul{ list-style:none; }
+  li{ background:#f7fafc; border:1px solid #edf2f7; padding:12px 14px; margin-bottom:10px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;}
+  li.done span.task{ text-decoration: line-through; color:#a0aec0; }
+  .actions button{ padding:6px 12px; border-radius:8px; border:1px solid #bee3f8; background:white; color:#2b6cb0; cursor:pointer; margin-left:5px;}
+  .actions button.del{ border-color:#feb2b2; color:#c53030;}
+  .footer{ display:flex; justify-content:space-between; align-items:center; margin-top:15px;}
+  .reset{ background:#e53e3e; color:white; border:none; padding:10px 18px; border-radius:10px; cursor:pointer;}
+  .count{ color:#4a5568; font-size:13px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>My Todo List</h2>
+  <p class="sub"> Created By: Zain Hamza</p>
+
+  <div class="input-row">
+    <input type="text" id="taskInput" placeholder="Add a new task...">
+    <button class="btn-add" onclick="addTask()">Add</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <div class="footer">
+    <span class="count" id="count">Total Tasks: 0</span>
+    <button class="reset" onclick="resetList()">Reset All</button>
+  </div>
+</div>
+
+<script>
+  function updateCount(){
+    document.getElementById("count").innerText = "Total Tasks: " + document.querySelectorAll("#taskList li").length;
+  }
+  function addTask(){
+    let input = document.getElementById("taskInput");
+    let text = input.value.trim();
+    if(text === ""){ alert("Please enter a task first!"); return; }
+    let li = document.createElement("li");
+    li.innerHTML = `<label style="display:flex; gap:10px; align-items:center;"><input type="checkbox" onchange="this.closest('li').classList.toggle('done')"><span class="task">${text}</span></label>
+    <span class="actions"><button onclick="editTask(this)">Edit</button><button class="del" onclick="deleteTask(this)">Delete</button></span>`;
+    document.getElementById("taskList").appendChild(li);
+    input.value = "";
+    updateCount();
+  }
+  function deleteTask(btn){ btn.closest("li").remove(); updateCount(); }
+  function editTask(btn){
+    let span = btn.closest("li").querySelector(".task");
+    let n = prompt("Edit Task:", span.innerText);
+    if(n !== null && n.trim() !== "") span.innerText = n;
+  }
+  function resetList(){ document.getElementById("taskList").innerHTML=""; updateCount(); }
+  document.getElementById("taskInput").addEventListener("keypress", function(e){ if(e.key==="Enter") addTask(); });
+</script>
+
+</body>
+</html>
